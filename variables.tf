@@ -84,3 +84,18 @@ After this delay, the CDN will update its cache for the asset.
 If the asset no longer exists in the bucket, the CDN will return 502 Bad Gateway.
 EOF
 }
+
+variable "soft_delete_retention_seconds" {
+  type        = number
+  default     = 0
+  description = <<EOF
+The number of seconds that deleted or overwritten objects in the bucket are kept and can be restored.
+The default is 0, which disables soft delete.
+To enable soft delete, set a value between 604800 (7 days) and 7776000 (90 days).
+EOF
+
+  validation {
+    condition     = var.soft_delete_retention_seconds == 0 || (var.soft_delete_retention_seconds >= 604800 && var.soft_delete_retention_seconds <= 7776000)
+    error_message = "soft_delete_retention_seconds must be 0 or between 604800 (7 days) and 7776000 (90 days)."
+  }
+}

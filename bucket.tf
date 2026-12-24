@@ -6,7 +6,7 @@ resource "google_storage_bucket" "this" {
   labels                      = local.labels
 
   soft_delete_policy {
-    retention_duration_seconds = 0
+    retention_duration_seconds = var.soft_delete_retention_seconds
   }
 
   hierarchical_namespace {
